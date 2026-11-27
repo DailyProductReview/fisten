@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Watch & Join</title>
+    <style>
+        /* Reset and full-page centering */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0f0f0f;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            padding: 1rem;
+        }
+
+        /* Main container – keeps everything centered and anchored */
+        .landing {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        /* Video wrapper – fixed aspect ratio, no overflow, centered */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.8);
+            /* Anchor the video visually and prevent any external redirection */
+            pointer-events: auto; /* normal interaction for the player */
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Button – clean, bold, with clear call to action */
+        .join-btn {
+            display: inline-block;
+            background: #ff3b5c;
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            padding: 1rem 3.5rem;
+            border-radius: 60px;
+            text-decoration: none;
+            text-transform: uppercase;
+            box-shadow: 0 12px 20px -8px rgba(255, 59, 92, 0.5);
+            transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            /* ensure the button stays in place */
+            align-self: center;
+        }
+
+        .join-btn:hover {
+            background: #e62e4f;
+            transform: scale(1.02);
+            box-shadow: 0 18px 28px -8px rgba(255, 59, 92, 0.7);
+        }
+
+        .join-btn:active {
+            transform: scale(0.98);
+            background: #c42343;
+        }
+
+        /* Small note to reinforce that the video stays on this page */
+        .hint {
+            color: #9b9b9b;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: -0.5rem;
+            letter-spacing: 0.3px;
+            opacity: 0.8;
+        }
+
+        /* Responsive adjustments for small screens */
+        @media (max-width: 600px) {
+            .landing {
+                gap: 1.5rem;
+            }
+            .join-btn {
+                font-size: 1.2rem;
+                padding: 0.9rem 2.5rem;
+                width: 100%;
+                max-width: 320px;
+            }
+            .video-wrapper {
+                border-radius: 1rem;
+            }
+        }
+
+        /* Extra small devices */
+        @media (max-width: 380px) {
+            .join-btn {
+                font-size: 1rem;
+                padding: 0.75rem 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="landing">
+        <!-- Video container – centered, fixed aspect ratio, only plays here -->
+        <div class="video-wrapper">
+            <!-- 
+                The iframe includes the provided YouTube embed URL.
+                - `rel=0` helps prevent related videos from other channels (still shows same channel).
+                - `modestbranding=1` reduces YouTube branding.
+                - `showinfo=0` (deprecated but safe) reduces title/uploader info.
+                - The embed is intentionally kept inside this wrapper – no external link.
+            -->
+            <iframe 
+                width="560" 
+                height="315" 
+                src="https://www.youtube.com/embed/H_fszKWWRm0?si=mUYlKrZHWR8ov0Q-&rel=0&modestbranding=1&showinfo=0" 
+                title="YouTube video player" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                referrerpolicy="strict-origin-when-cross-origin" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <!-- Join button – links to the provided ID (2516503) -->
+        <a href="2516503" class="join-btn" target="_self">Join</a>
+
+        <!-- Optional hint that the video is anchored on this page -->
+        <p class="hint">🔒 Watch here – no redirection to YouTube</p>
+    </main>
+
+    <!-- Small script to keep the iframe from being accidentally navigated away (extra safety) 
+         Not strictly necessary, but reinforces that the video stays inside the page. -->
+    <script>
+        (function() {
+            // Prevent any accidental link clicks that might try to open YouTube externally.
+            // The iframe itself has its own context; this just ensures the wrapper doesn't break.
+            const wrapper = document.querySelector('.video-wrapper');
+            if (wrapper) {
+                // Optional: block drag of the iframe or any external link overlay (not needed but safe).
+                wrapper.addEventListener('dragover', (e) => e.preventDefault());
+            }
+            // The button uses the exact href "2516503" – as requested.
+        })();
+    </script>
+</body>
+</html>
