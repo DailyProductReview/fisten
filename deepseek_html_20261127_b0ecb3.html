@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch & Join</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0f0f0f;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            padding: 1rem;
+        }
+
+        .landing {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        /* Video-Wrapper – hier passiert die Magie */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.8);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* 
+           BLOCKER-OVERLAY:
+           Deckt den kompletten oberen Bereich ab (Titel + "Auf YouTube ansehen").
+           pointer-events: auto → fängt alle Klicks ab, damit der YT-Link NICHT klickbar ist.
+           Höhe ~70px reicht für den Header-Bereich des Players.
+        */
+        .video-wrapper .blocker-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            z-index: 10;
+            background: transparent;
+            cursor: default;
+        }
+
+        /* 
+           Optional: Blocker unten rechts für den "Share"-Button etc.
+           (Falls du auch das blockieren willst – standardmäßig aktiviert)
+        */
+        .video-wrapper .blocker-bottom-right {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30%;
+            height: 50px;
+            z-index: 10;
+            background: transparent;
+            cursor: default;
+        }
+
+        /* 
+           WICHTIG: Der zentrale Play-Button + die untere Steuerung (Progress, Lautstärke, Vollbild)
+           bleiben FREI → der Nutzer kann ganz normal Play/Pause klicken und das Video ansehen.
+           Nur die YouTube-Links oben & der Share-Button werden blockiert.
+        */
+
+        .join-btn {
+            display: inline-block;
+            background: #ff3b5c;
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            padding: 1rem 3.5rem;
+            border-radius: 60px;
+            text-decoration: none;
+            text-transform: uppercase;
+            box-shadow: 0 12px 20px -8px rgba(255, 59, 92, 0.5);
+            transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .join-btn:hover {
+            background: #e62e4f;
+            transform: scale(1.02);
+        }
+
+        .join-btn:active {
+            transform: scale(0.98);
+            background: #c42343;
+        }
+
+        .hint {
+            color: #9b9b9b;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: -0.5rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 600px) {
+            .landing { gap: 1.5rem; }
+            .join-btn {
+                font-size: 1.2rem;
+                padding: 0.9rem 2.5rem;
+                width: 100%;
+                max-width: 320px;
+            }
+            .video-wrapper { border-radius: 1rem; }
+            .video-wrapper .blocker-top { height: 55px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="landing">
+        <div class="video-wrapper">
+            <iframe 
+                src="https://www.youtube-nocookie.com/embed/H_fszKWWRm0?si=mUYlKrZHWR8ov0Q-&rel=0&modestbranding=1" 
+                title="YouTube video player" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                referrerpolicy="strict-origin-when-cross-origin" 
+                allowfullscreen>
+            </iframe>
+
+            <!-- Blocker: oben (Titel + "Auf YouTube ansehen") -->
+            <div class="blocker-top" aria-hidden="true"></div>
+
+            <!-- Blocker: unten rechts (Share-Button) – optional -->
+            <div class="blocker-bottom-right" aria-hidden="true"></div>
+        </div>
+
+        <a href="2516503" class="join-btn" target="_self">Join</a>
+
+        <p class="hint">🔒 Watch here – video only plays on this page</p>
+    </main>
+</body>
+</html>
