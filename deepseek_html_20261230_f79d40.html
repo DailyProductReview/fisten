@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadsLeap - Security Check</title>
+    <style>
+        /* Dunkelblauer, schimmernder Hintergrund */
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #020b18 0%, #061a33 35%, #0b2b52 70%, #041124 100%);
+            background-size: 300% 300%;
+            animation: shimmerBg 10s ease infinite;
+            color: #ffffff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Schimmernde Licht-Effekte im Hintergrund */
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: 0;
+            pointer-events: none;
+            animation: pulseGlow 7s ease-in-out infinite alternate;
+        }
+
+        body::before {
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(30, 136, 229, 0.35) 0%, rgba(6, 26, 51, 0) 70%);
+            top: -120px;
+            left: -100px;
+        }
+
+        body::after {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 172, 193, 0.28) 0%, rgba(6, 26, 51, 0) 70%);
+            bottom: -150px;
+            right: -120px;
+            animation-delay: -3.5s;
+        }
+
+        @keyframes shimmerBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1) translateY(0); opacity: 0.7; }
+            100% { transform: scale(1.15) translateY(20px); opacity: 1; }
+        }
+
+        /* Karte im dunklen Schimmer-Design */
+        .card {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(160deg, rgba(11, 31, 58, 0.92) 0%, rgba(5, 16, 33, 0.96) 100%);
+            padding: 40px 35px;
+            border-radius: 16px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid rgba(90, 170, 255, 0.28);
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.65),
+                0 0 25px rgba(30, 136, 229, 0.2),
+                inset 0 1px 1px rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Logo-Bereich wie im Bild (weißer Hintergrund für den originalen Look) */
+        .logo-container {
+            background-color: #ffffff;
+            padding: 18px 22px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            box-shadow: 0 0 20px rgba(120, 190, 255, 0.35);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-container svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Security Check Überschrift */
+        h1 {
+            color: #ffffff;
+            font-size: 24px;
+            margin: 0 0 12px 0;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 12px rgba(100, 181, 246, 0.5);
+        }
+
+        /* Beschreibungstext */
+        p.description {
+            color: #b8d4f2;
+            font-size: 15px;
+            line-height: 1.55;
+            margin: 0 0 26px 0;
+            font-weight: 400;
+        }
+
+        /* Formular-Styling */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            color: #90caf9;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        input[type="email"],
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 16px;
+            border: 1px solid rgba(100, 181, 246, 0.45);
+            border-radius: 8px;
+            background-color: rgba(4, 15, 30, 0.85);
+            color: #ffffff;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        input[type="email"]::placeholder,
+        input[type="text"]::placeholder {
+            color: #5c7fa3;
+        }
+
+        input[type="email"]:focus,
+        input[type="text"]:focus {
+            border-color: #4fc3f7;
+            box-shadow: 
+                0 0 12px rgba(79, 195, 247, 0.45),
+                inset 0 2px 6px rgba(0, 0, 0, 0.5);
+            background-color: rgba(8, 25, 48, 0.95);
+        }
+
+        /* Schimmernder Button */
+        input[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            font-size: 17px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #031326;
+            background: linear-gradient(90deg, #64b5f6 0%, #90caf9 50%, #4fc3f7 100%);
+            background-size: 200% auto;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(79, 195, 247, 0.45);
+            animation: btnShimmer 3s linear infinite;
+        }
+
+        @keyframes btnShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        input[type="submit"]:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 28px rgba(79, 195, 247, 0.75);
+        }
+
+        input[type="submit"]:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- LeadsLeap Logo wie im Bild (als hochauflösendes SVG eingebettet) -->
+        <div class="logo-container">
+            <svg viewBox="0 0 340 85" width="280" xmlns="http://www.w3.org/2000/svg">
+                <!-- Netzwerk-Icon links -->
+                <g fill="none" stroke="#0c1d36" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="36" cy="20" r="9.5"/>
+                    <circle cx="18" cy="56" r="9.5"/>
+                    <circle cx="54" cy="56" r="9.5"/>
+                    <path d="M32 29 L21 47"/>
+                    <path d="M40 29 L51 47"/>
+                    <path d="M27.5 56 C34 50, 38 50, 44.5 56"/>
+                </g>
+                <!-- Trennlinie -->
+                <line x1="80" y1="12" x2="80" y2="70" stroke="#d0d7e2" stroke-width="1.5"/>
+                <!-- Schriftzug LeadsLeap -->
+                <text x="94" y="44" font-family="'Segoe UI', Arial, sans-serif" font-size="36" font-weight="800" fill="#0c1d36" letter-spacing="-0.8">LeadsLeap</text>
+                <!-- Untertitel SINCE 2008 -->
+                <text x="96" y="65" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#6c7a89" letter-spacing="3.2">SINCE 2008</text>
+            </svg>
+        </div>
+
+        <h1>Security Check</h1>
+        <p class="description">
+            Please enter your active email address that you check regularly to continue.
+        </p>
+
+        <form method="POST" action="https://gogvo.com/subscribe.php">
+            <!-- Versteckte Tracking-Parameter -->
+            <input type="hidden" name="AffiliateName" value="natur1984NLS">
+            <input type="hidden" name="CampaignCode" value="fCbCGBjAERJv">
+            <input type="hidden" name="TrackParam" value="new_form"> 
+            <input type="hidden" name="FormId" value="25271488">
+
+            <div class="form-group">
+                <label for="email">Your Email Address</label>
+                <input type="email" id="email" name="Email" placeholder="name@example.com" required>
+            </div>
+
+            <input type="submit" value="Continue">
+
+            <!-- Tracking-Pixel von gogvo -->
+            <img src="https://gogvo.com/show_form.php?id=25271488&TrackParam=new_form" style="display:none;" alt="">
+        </form>
+    </div>
+
+</body>
+</html>
