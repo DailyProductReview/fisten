@@ -40,13 +40,38 @@
       border: 0;
     }
 
-    /* Overlay blockiert alle Klicks auf das Video (kein Weiterleiten zu YouTube) */
-    .video-overlay {
+    /* Partielle Overlays: blockieren nur die YouTube-Link-Bereiche */
+    .block-top-left,
+    .block-top-right,
+    .block-bottom-right {
       position: absolute;
-      inset: 0;
       z-index: 2;
       background: transparent;
       cursor: default;
+    }
+
+    /* Titel oben links */
+    .block-top-left {
+      top: 0;
+      left: 0;
+      width: 55%;
+      height: 12%;
+    }
+
+    /* "Watch on YouTube" / Share oben rechts */
+    .block-top-right {
+      top: 0;
+      right: 0;
+      width: 25%;
+      height: 12%;
+    }
+
+    /* YouTube-Logo unten rechts */
+    .block-bottom-right {
+      bottom: 0;
+      right: 0;
+      width: 22%;
+      height: 12%;
     }
 
     .cta-button {
@@ -78,14 +103,20 @@
 
   <div class="video-wrapper">
     <iframe
-      src="https://www.youtube-nocookie.com/embed/cbv7--UV6Zw?si=A2IHHrzfVsobjZIZ&rel=0&modestbranding=1&playsinline=1"
+      src="https://www.youtube-nocookie.com/embed/cbv7--UV6Zw?si=A2IHHrzfVsobjZIZ&rel=0&modestbranding=1&playsinline=1&controls=1"
       title="YouTube video player"
       frameborder="0"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       referrerpolicy="strict-origin-when-cross-origin"
       allowfullscreen>
     </iframe>
-    <div class="video-overlay"></div>
+
+    <!-- Blockiert Titel / Kanalname oben links -->
+    <div class="block-top-left"></div>
+    <!-- Blockiert "Watch on YouTube" / Share oben rechts -->
+    <div class="block-top-right"></div>
+    <!-- Blockiert YouTube-Logo unten rechts -->
+    <div class="block-bottom-right"></div>
   </div>
 
   <a href="https://zilaratour.com/index.asp?site=2516503" class="cta-button" target="_blank" rel="noopener">
