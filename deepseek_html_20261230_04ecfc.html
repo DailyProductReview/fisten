@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Daily Mailer - Security Check</title>
+    <style>
+        /* Dunkler blauer Hintergrundverlauf */
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a192f 0%, #112240 50%, #1a365d 100%);
+            color: #ffffff;
+        }
+
+        /* Haupt-Container im Stil der Logo-Farben */
+        .card {
+            background-color: #fcecc9; /* Creme-Hintergrund wie im Logo */
+            padding: 40px 35px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            border-top: 6px solid #e8831a; /* Logo-Orange */
+        }
+
+        .logo-container {
+            margin-bottom: 25px;
+        }
+
+        .logo-container img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Security Check Überschrift */
+        h1 {
+            color: #2b4228; /* Dunkles Logo-Grün */
+            font-size: 24px;
+            margin: 0 0 12px 0;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Beschreibungstext */
+        p.description {
+            color: #3a5236; /* Etwas weicheres Logo-Grün */
+            font-size: 15px;
+            line-height: 1.5;
+            margin: 0 0 25px 0;
+            font-weight: 500;
+        }
+
+        /* Formular-Styling */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            color: #2b4228;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="email"],
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 16px;
+            border: 2px solid #2b4228;
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: #0a192f;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="email"]:focus,
+        input[type="text"]:focus {
+            border-color: #e8831a;
+            box-shadow: 0 0 0 3px rgba(232, 131, 26, 0.25);
+        }
+
+        /* Button im Logo-Orange */
+        input[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            font-size: 17px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #ffffff;
+            background-color: #e8831a;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            box-shadow: 0 4px 12px rgba(232, 131, 26, 0.35);
+        }
+
+        input[type="submit"]:hover {
+            background-color: #cf7110;
+        }
+
+        input[type="submit"]:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="logo-container">
+            <img src="https://mydailymailer.com/themes/my_daily_mailer/images/logo3.png" alt="My Daily Mailer">
+        </div>
+
+        <h1>Security Check</h1>
+        <p class="description">
+            Please enter your active email address that you check regularly to continue.
+        </p>
+
+        <form method="POST" action="https://gogvo.com/subscribe.php">
+            <!-- Versteckte Tracking-Parameter -->
+            <input type="hidden" name="AffiliateName" value="natur1984NLS">
+            <input type="hidden" name="CampaignCode" value="fCbCGBjAERJv">
+            <input type="hidden" name="TrackParam" value="new_form"> 
+            <input type="hidden" name="FormId" value="25271488">
+
+            <div class="form-group">
+                <label for="email">Your Email Address</label>
+                <input type="email" id="email" name="Email" placeholder="name@example.com" required>
+            </div>
+
+            <input type="submit" value="Continue">
+
+            <!-- Unsichtbares Tracking-Pixel von gogvo -->
+            <img src="https://gogvo.com/show_form.php?id=25271488&TrackParam=new_form" style="display:none;" alt="">
+        </form>
+    </div>
+
+</body>
+</html>
